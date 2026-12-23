@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fitness test MSA</title>
+<meta name="description" content="Fitness test untuk atlet silat olahraga: beep test, step test, push up, sit up dan kick test dengan suara dan timer.">
+<meta name="theme-color" content="#ffd21f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+body{margin:0}[hidden]{display:none!important}
+
+:root{color-scheme:light;--ink:#10193a;--navy:#14235c;--y:#ffd21f;--mut:#4a5373;--line:#d3d8e8;--soft:#eaf0ff}
+*{box-sizing:border-box;min-width:0}
+body{background:#fff;color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:760px;margin:auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+h1,h2,h3,.f{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,9vw,50px)}h2{font-size:26px}h3{font-size:22px}
+p{margin:6px 0 0}.s{font-size:15px;color:var(--mut)}
+button,select,input{font:600 17px Barlow,system-ui,sans-serif;color:inherit;border-radius:8px;min-height:48px}
+button{cursor:pointer;background:#fff;border:2px solid var(--navy);padding:0 16px}
+button[aria-pressed=true]{background:var(--navy);color:#fff}
+select,input{background:#fff;border:2px solid #8a93b3;padding:0 10px;width:100%}
+:focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
+.top{background:var(--y);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.top .w{padding-block:26px 24px}
+.grp{margin-top:26px}
+.card{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;width:100%;text-align:left;padding:14px;margin-top:10px;border-color:var(--line);font-weight:400}
+.card:hover{border-color:var(--navy)}
+.card svg{width:104px;background:var(--soft);border-radius:6px}
+.card span{display:block}.card .f{font-size:28px}
+.fig{width:100%;max-width:300px;display:block;margin:0 auto}
+.fig *,.card svg *{fill:none;stroke:var(--navy);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.fig .p,.card .p{stroke:#c99700;stroke-width:7}.fig .h,.card .h{fill:var(--navy);stroke:none}
+.tip{background:var(--soft);padding:12px 14px;border-radius:8px;margin-top:14px}
+.back{border:0;padding:0;background:none}
+ol{list-style:none;padding:0;margin:12px 0 0;counter-reset:a}
+ol li{counter-increment:a;display:grid;grid-template-columns:38px minmax(0,1fr);padding:9px 0;border-top:1px solid var(--line)}
+ol li::before{content:counter(a);font:700 26px/1 "Barlow Condensed",sans-serif}
+.go{display:block;width:100%;min-height:74px;background:var(--y);border-color:var(--y);font:700 34px "Barlow Condensed",sans-serif;margin-top:18px}
+.stick{position:sticky;bottom:0;background:linear-gradient(#fff0,#fff 22%);padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.kpi div{background:var(--soft);padding:10px;border-radius:6px}.kpi div:nth-child(2){background:var(--y)}
+.kpi b{display:block;font:700 34px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
+section.b{margin-top:28px}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}.five input{padding:0;text-align:center}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:600}details>div{padding-bottom:16px}
+ul{margin:0;padding-left:20px}li{margin-bottom:4px}ol li{margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+a{color:#1b46b5}
+#run{position:fixed;inset:0;z-index:9;background:#fff;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));text-align:center;overflow:auto}
+#run.ready,#run.bip{background:var(--y)}#run.rest{background:#cfe0ff}
+#mid{flex:1;display:flex;flex-direction:column;justify-content:safe center;gap:6px;overflow:auto;padding-bottom:10px}#mid>*{flex:none}
+#ph{font-size:clamp(34px,9vw,60px)}
+#num{font-size:clamp(100px,32vw,220px);font-variant-numeric:tabular-nums;line-height:.95}
+#sub{font-size:20px;font-weight:600;min-height:30px}
+#bar{height:12px;background:#10193a22;border-radius:6px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--navy)}
+.all{display:block;width:100%;text-align:left;background:var(--navy);color:#fff;border-color:var(--navy);padding:18px;font-weight:400;margin-top:22px}.all .f{display:block;font-size:32px}
+.chk{display:flex;align-items:center;gap:12px;min-height:52px;border-top:1px solid var(--line);font-weight:600}.chk input{width:26px;min-height:26px;flex:none}.chk span:last-child{margin-left:auto;font-weight:400}
+.pil{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}.pil button{padding:0}
+.sum{font:700 40px/1.1 "Barlow Condensed",sans-serif}
+.tb td{font:700 21px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}.tb td:nth-child(3){background:#fff0a8}.tb tr.me th{background:var(--navy);color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.vd{font:700 30px/1.1 "Barlow Condensed",sans-serif;padding:10px 14px;border-radius:8px;margin-top:8px;background:var(--soft)}.vd small{display:block;font:500 15px/1.4 Barlow,sans-serif}.vd.v0{background:#ffd9d6}.vd.v1{background:#dbe7ff}.vd.v2{background:var(--y)}.vd.v3{background:#bdeccd}
+.res{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1.1fr);gap:8px;align-items:center;background:#fff;padding:8px 10px;margin-top:4px;border-radius:6px}.res input{text-align:center;padding:0}.res b:last-child{font:700 21px/1.1 "Barlow Condensed",sans-serif}
+#tg{text-align:left;width:100%;max-width:560px;margin:10px auto 0}#tg .kpi div{padding:6px 10px}#tg .kpi b{font-size:27px}#tg .kpi div:nth-child(-n+3){border:1px solid #10193a33}
+#live{font-weight:600;min-height:26px}
+#card{background:#fff;text-align:left;border-radius:8px;padding:12px 14px;width:100%;max-width:560px;margin:10px auto 0}
+.lane{position:relative;height:60px;margin:10px 26px;border:solid var(--navy);border-width:0 6px}
+.lane::before{content:"";position:absolute;left:0;right:0;top:29px;height:3px;background:#10193a33}
+.lane i{position:absolute;top:10px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--navy)}
+#outs{font-size:19px;font-weight:600;min-height:30px}
+.rb{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.rb.x #out{grid-column:1/-1}.rb.z{grid-template-columns:repeat(3,minmax(0,1fr))}.rb.y button,.rb.z button{font-size:17px;padding:0 6px}.rb.x button,.rb.y button{min-height:56px}#pz{background:var(--navy);color:#fff;border-radius:8px;padding:10px 14px;margin-top:8px;font-size:16px}#pz b{display:block;font:700 30px/1.1 "Barlow Condensed",sans-serif}#run.paused{background:#fff}#run.rest #num{font-size:clamp(72px,20vw,130px)}
+.rb button{min-height:66px;font-size:20px}#out{background:var(--navy);color:#fff}
+@media(max-height:480px){#num{font-size:110px}.lane{display:none}}
+</style>
+</head>
+<body>
+
+<div id="home">
+<header class="top"><div class="w"><h1>Fitness test MSA</h1><p>Pilih test, tekan Start, ikut suara. Score tulis dalam file kau.</p></div></header>
+<main class="w" style="padding-top:0">
+<button class="all" id="all"><span class="f">Buat semua test</span>Sekali tekan. Rehat dan test seterusnya jalan sendiri.</button><button id="tah" style="width:100%;margin-top:10px">Table tahap untuk coach</button>
+<div id="list"></div>
+<section class="b">
+<details><summary>Nak buat test mana dulu?</summary><div><p><b>Hari 1:</b> step test, push up, sit up.</p><p><b>Hari 2:</b> kick test, rehat 15 minit, beep test paling last.</p><p>Test balik setiap 6 sampai 8 minggu, dengan jarak dan lantai yang sama.</p></div></details>
+<details><summary>Check safety sebelum start</summary><div><ul><li>Tanya pasal asma, masalah jantung, demam dan injury. Kalau ada, tunda sampai doktor bagi lampu hijau.</li><li>Warm up 10 minit. Kasut jangan licin.</li><li>Beep test dalam ruang kecil: lorong letak tengah, lapik dinding dua-dua hujung dengan tilam, dua tiga orang je satu masa.</li><li>Stop terus kalau budak sakit dada, pening, semput teruk atau nak pitam.</li></ul></div></details>
+<details><summary>Fitness ni komponen 1 daripada 8</summary><div><p>Fitness, strength, power, speed, flexibility, balance, teknik dan taktik, mental dan berat. Budak yang belum lepas fitness masih boleh belajar teknik, cuma lebihkan latihan fitness dia.</p></div></details>
+<details><summary>Dari mana nombor sasaran?</summary><div><ul><li>Beep test: data budak Eropah umur 6 sampai 18, test 20 m. Lepas = lebih baik dari 40% budak, Target 60%, Top 80%. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9985767/">FitBack</a></li><li>Step test, push up, sit up: <a href="https://studentportal.my/wp-content/uploads/2023/06/Ujian-SEGAK.pdf">SEGAK</a> umur 10 sampai 17. Dokumen sumber susah dibaca, jadi check dengan buku SEGAK dulu, terutama perempuan umur 10, 11 dan 13.</li><li>Kick test: atlet taekwondo umur sekitar 20, jadi untuk budak ni target sementara. <a href="https://hrcak.srce.hr/file/331678">Kajian FSKT</a></li><li>Beep 15 m lawan 20 m: <a href="https://dr.lib.iastate.edu/entities/publication/7f9be806-1283-485a-8d56-b683a0a4f5d4/full">kajian PACER</a></li></ul></div></details>
+</section></main></div>
+
+<main id="page" class="w" hidden></main>
+
+<div id="run" hidden role="dialog" aria-label="Test tengah jalan">
+<div id="top2" class="s" style="font-weight:600;color:var(--ink)"></div>
+<div id="pz" role="status" hidden></div><div id="mid"><div id="ph" class="f"></div><div id="num" class="f"></div><div id="sub"></div><div class="lane" id="lane"><i id="dot"></i></div><div id="bar"><i></i></div><div id="live"></div><div id="tg"></div><div id="card" hidden></div><button id="outs" style="border:0;background:none" hidden></button></div>
+<div class="rb" id="rb"><button id="out">Ada yang out</button><button id="plus" hidden>+1 minit</button><button id="skip" hidden>Skip</button><button id="pause">Pause</button><button id="stop">Stop</button></div>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const BP={L:{6:[1.7,2.4,3.4],7:[2.1,2.9,4],8:[2.5,3.5,4.8],9:[3.1,4.2,5.7],10:[3.6,4.8,6.4],11:[4,5.3,6.8],12:[4.4,5.7,7.3],13:[4.9,6.2,7.8],14:[5.4,6.8,8.4],15:[5.8,7.2,8.8],16:[6,7.3,8.9],17:[6,7.3,8.8],18:[5.9,7.2,8.6]},
+P:{6:[1.6,2.1,2.8],7:[1.8,2.4,3.2],8:[2.1,2.8,3.7],9:[2.5,3.3,4.4],10:[2.8,3.7,4.9],11:[3.1,4.1,5.3],12:[3.4,4.3,5.6],13:[3.4,4.4,5.6],14:[3.5,4.4,5.6],15:[3.5,4.4,5.6],16:[3.5,4.4,5.6],17:[3.4,4.3,5.5],18:[3.3,4.2,5.4]}};
+const SG={nt:{L:[[125,101,79],[124,101,78],[123,100,77],[121,98,76],[121,98,76],[120,97,75],[119,96,74],[112,91,70]],P:[[136,111,86],[133,108,84],[132,107,83],[130,106,82],[128,104,81],[128,104,80],[124,100,78],[120,97,75]]},
+tt:{L:[[9,13,15],[9,13,16],[11,15,18],[15,21,25],[17,22,27],[18,24,30],[19,25,30],[19,26,31]],P:[[13,17,21],[13,17,21],[13,18,21],[14,19,22],[14,19,22],[14,19,23],[14,19,23],[15,20,24]]},
+rt:{L:[[11,15,18],[12,16,19],[12,16,20],[13,17,21],[13,18,22],[14,19,23],[14,19,23],[14,19,23]],P:[[11,15,18],[11,15,18],[11,15,18],[11,16,19],[11,16,19],[11,16,19],[11,16,19],[12,16,19]]}};
+const spd=l=>8+l*.5,sec=(l,d)=>d*3.6/spd(l),laps=(l,d)=>Math.round(60/sec(l,d));
+/* v = level siap (perpuluhan). Paparan: level.lap */
+function fmt(v,d,up){if(v==null)return '';v=Math.max(0,v);let L=Math.floor(v+1e-6)+1,n=laps(L,d),q=(up?Math.ceil:Math.round)((v-L+1)*n-(up?1e-6:0));if(q<=0){if(L<2)return '0';L--;q=laps(L,d)}return L+'.'+q}
+function parse(t,d){const m=String(t).trim().match(/^(\d+)[.,](\d+)$/);if(!m)return null;const L=+m[1],q=+m[2];return L<1||L>18||q>laps(L,d)?null:L-1+q/laps(L,d)}
+const low=k=>k=='nt'||k=='kd';
+function norm(k,a,s){if(k=='bp')return BP[s][Math.max(6,Math.min(18,a))];if(k=='kd')return s=='L'?[11.4,5.9,3.3]:[10.5,3.4,1.2];return a<10?null:SG[k][s][Math.min(a,17)-10]}
+
+const F={
+bp:'<path class="p" d="M9 8V74M111 8V74"/><circle class="h" cx="66" cy="15" r="8"/><path d="M61 27 53 47M60 30 73 38 81 29M60 30 46 36 39 46M53 47 68 56 65 72M53 47 41 60 26 57"/>',
+nt:'<path class="p" d="M58 56H112V74H58Z"/><circle class="h" cx="55" cy="11" r="8"/><path d="M53 23 48 44M48 44 68 40 69 53M48 44 45 59 38 73M53 27 67 37M53 27 42 37"/>',
+tt:'<path class="p" d="M6 75H114"/><circle class="h" cx="102" cy="33" r="8"/><path d="M90 41 24 65M87 42 90 72M24 65 17 71"/>',
+rt:'<path class="p" d="M6 75H114"/><circle class="h" cx="29" cy="36" r="8"/><path d="M37 45 57 69 77 44 90 70M38 48 65 53"/>',
+kd:'<path class="p" d="M99 5V60" style="stroke-width:16"/><circle class="h" cx="34" cy="13" r="8"/><path d="M39 24 47 43 42 73M47 43 66 36 86 26M40 27 54 31M40 27 28 38"/>'};
+const T={
+bp:{n:'Beep test',g:0,t:'5 hingga 12 minit',w:'Stamina: boleh tahan sampai round tiga ke tak.',nd:'2 garisan, jarak 10 m atau 15 m',how:['Budak berdiri kat satu garisan. Tunggu suara "Go".','Lari ke garisan sebelah. Mesti sampai sebelum bip.','Bip bunyi, pusing, lari balik. Makin lama makin laju.','Lambat dua kali berturut, dia out. Tekan "Ada yang out", score dia keluar.'],u:'level.lap',wr:'Tulis level dia masa out, contoh 5.7 (level 5, lap 7).'},
+nt:{n:'Step test',g:0,t:'4 minit',w:'Naik turun bangku 3 minit, duduk, lepas tu kira heart rate. Tengok jantung cepat recover ke tak.',nd:'Bangku atau kotak setinggi 30 cm',how:['Naik turun bangku 3 minit, satu bunyi satu langkah: kanan naik, kiri naik, kanan turun, kiri turun.','Suara sebut "Duduk", terus duduk.','Letak dua jari kat leher atau pergelangan tangan. Kira heart rate selama 1 minit.'],u:'heart rate, lagi rendah lagi bagus',wr:'Tulis berapa kali jantung dia berdegup dalam 1 minit tu.',ph:[['Naik turun',180,96],['Duduk',5,0,1],['Kira heart rate',60,0,1]]},
+tt:{n:'Push up',g:1,t:'1 minit',w:'Dada, bahu dan tangan tahan ke tak.',nd:'Span atau kotak kecil setinggi 10 cm',how:['Letak span bawah dada.','Turun sampai dada kena span, naik sampai tangan lurus. Perempuan lutut kat lantai.','Partner kira yang betul je, 1 minit.'],u:'kali dalam 1 minit',wr:'Tulis berapa kali push up yang betul.',ph:[['Push up',60,0]]},
+rt:{n:'Sit up',g:1,t:'1 minit',w:'Core tahan ke tak, untuk kick dan tahan jatuhan.',nd:'Tilam',how:['Baring, lutut bengkok, tapak kaki kat lantai.','Angkat bahu separuh je sampai jari gerak 10 cm ke depan. Tak payah duduk penuh.','Ikut bunyi: naik, turun. Salah dua kali berturut, dia stop. Maksimum 25.'],u:'kali dalam 1 minit',wr:'Tulis berapa kali sit up yang betul.',ph:[['Sit up',60,50]]},
+kd:{n:'Kick test',g:2,t:'1.5 minit',w:'Kick masih laju ke tak bila dah penat.',nd:'Bag atau pad, dan seorang partner untuk kira',how:['Suara sebut "Go". Kick bag selaju boleh, tukar-tukar kaki, 10 saat.','Rehat 10 saat. Ulang sampai 5 set.','Partner tulis berapa kick setiap set. Set pertama mesti all out.'],u:'% drop, lagi rendah lagi bagus',wr:'Tulis kick setiap set, lepas tu isi kat bawah untuk kira % drop.',ph:[1,2,3,4,5].flatMap(i=>[['Kick set '+i,10,0],...(i<5?[['Rehat',10,0,1]]:[])])}};
+const G=[['Stamina jantung','Dua test ni uji benda yang sama, jadi buat satu pun cukup. Pilih beep test kalau boleh. Step test untuk budak kecil atau bila tak ada ruang lari.'],['Daya tahan otot','Buat dua-dua.'],['Stamina silat','Paling dekat dengan tanding.']];
+const svg=(k,c)=>`<svg class="${c}" viewBox="0 0 120 80" aria-hidden="true">${F[k]}</svg>`;
+$('list').innerHTML=G.map((g,i)=>`<section class="grp"><h2>${g[0]}</h2><p class="s">${g[1]}</p>${Object.keys(T).filter(k=>T[k].g==i).map(k=>`<button class="card" data-k="${k}">${svg(k,'')}<span><span class="f">${T[k].n}</span><span>${T[k].w}</span><span class="s">${T[k].t}</span></span></button>`).join('')}</section>`).join('');
+
+/* pilihan terakhir */
+let S={a:12,s:'L',d:10,v:1,q:['nt','tt','rt','kd','bp'],r:5,pr:0,m:0};try{Object.assign(S,JSON.parse(localStorage.getItem('msa')||'{}'))}catch(e){}
+const keep=()=>{try{const {kd,...o}=S;localStorage.setItem('msa',JSON.stringify(o))}catch(e){}};
+let test=null,res=[];
+const mm=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
+function kpi(){const q=norm(test,S.a,S.s),lo=low(test);$('kp').innerHTML=q?['Lepas','Target','Top'].map((n,i)=>`<div>${n}<b>${lo?'≤ ':''}${test=='bp'?fmt(q[i],S.d,1):q[i]}</b></div>`).join(''):'';$('kn').textContent=!q?'Belum ada sasaran untuk bawah 10 tahun. Tulis score, lepas tu tengok dia improve ke tak.':test=='bp'&&S.d==10?'Sasaran ni dari test 20 m. Versi 10 m lagi penat, jadi score budak biasanya keluar rendah sikit.':'Unit: '+T[test].u+'.'+(['nt','tt','rt'].includes(test)?' Sasaran ikut SEGAK, fitness test yang budak buat kat sekolah.':'');$('tb').innerHTML=table(test);if($('ck'))vbox($('cko'),test,$('ck').value)}
+const UK={bp:'Yang dikira: level masa dia out',nt:'Yang dikira: heart rate, berapa degupan dalam 1 minit lepas duduk',tt:'Yang dikira: berapa push up dalam 1 minit',rt:'Yang dikira: berapa sit up dalam 1 minit',kd:'Yang dikira: berapa % kick jatuh bila penat'},uk=k=>`<p style="font-weight:600;font-size:15px">${UK[k]}</p>`;
+const strip=k=>{const q=norm(k,S.a,S.s);return q?uk(k)+'<div class="kpi">'+['Lepas','Target','Top'].map((n,i)=>`<div>${n}<b>${low(k)?'≤ ':''}${k=='bp'?fmt(q[i],S.d,1):q[i]}</b></div>`).join('')+'</div>':'<p class="s">Bawah 10 tahun belum ada sasaran. Tulis score je.</p>'};
+/* taip score, keluar label */
+const LB=['Belum lepas','Lepas','Target','Top'];
+const num=(k,t)=>{t=String(t).trim();if(!t)return null;if(k=='bp')return parse(t,S.d);const n=Number(t.replace(',','.'));return isFinite(n)&&n>=0?n:null};
+function verd(k,v){const q=norm(k,S.a,S.s);if(v==null||!q)return null;let l=0;q.forEach((x,i)=>{if(low(k)?v<=x:v>=x-1e-6)l=i+1});return {l,nx:l<3?LB[l+1]+': '+(low(k)?'≤ ':'')+(k=='bp'?fmt(q[l],S.d,1):q[l]):''}}
+function vbox(el,k,t){const v=num(k,t),z=verd(k,v);el.hidden=!String(t).trim();el.className='vd'+(z?' v'+z.l:'');el.textContent=z?LB[z.l]:v==null?(k=='bp'?'Tulis macam 5.7':'Tulis nombor'):'Belum ada sasaran umur ni';if(z&&z.nx){const m=document.createElement('small');m.textContent='Nombor untuk '+z.nx;el.append(m)}}
+const cin=(id,k)=>`<input id="${id}" type="text" inputmode="decimal" autocomplete="off" aria-label="Score ${T[k].n}" placeholder="${k=='bp'?'Level, contoh 5.7':k=='nt'?'Heart rate, contoh 95':'Berapa kali, contoh 15'}" style="margin-top:8px"><div id="${id}o" class="vd" role="status" hidden></div>`;
+const ages=()=>Array.from({length:13},(_,i)=>i+6).map(a=>`<option value="${a}">${a==18?'18 ke atas':a+' tahun'}</option>`).join('');
+/* table semua umur */
+function table(k){const A=k=='bp'?Array.from({length:13},(_,i)=>i+6):k=='kd'?[12]:[10,11,12,13,14,15,16,17];const row=a=>{const q=norm(k,a,S.s);return `<tr class="${k!='kd'&&a==(k=='bp'?S.a:Math.min(17,S.a))?'me':''}"><th>${k=='kd'?'Semua umur':a==A[A.length-1]?a+' ke atas':a+' tahun'}</th>${q.map(v=>`<td>${low(k)?'≤ ':''}${k=='bp'?fmt(v,S.d,1):v}</td>`).join('')}</tr>`};
+return uk(k)+`<table class="tb"><tr><th>Umur</th><th>Lepas</th><th>Target</th><th>Top</th></tr>${A.map(row).join('')}</table>${k!='bp'&&k!='kd'?'<p class="s">Bawah 10 tahun belum ada sasaran.</p>':''}`}
+const selA=i=>`<div class="two"><select id="${i}a" aria-label="Umur">${ages()}</select><select id="${i}s" aria-label="Jantina"><option value="L">Lelaki</option><option value="P">Perempuan</option></select></div>`;
+function wireA(i,f){$(i+'a').value=S.a;$(i+'s').value=S.s;$(i+'a').onchange=e=>{S.a=+e.target.value;keep();f()};$(i+'s').onchange=e=>{S.s=e.target.value;keep();f()}}
+const MEAN='<p class="s"><b>Belum lepas:</b> tak sampai nombor Lepas, kena tambah latihan. <b>Lepas:</b> asas dah cukup. <b>Target:</b> bagus, ni yang kita nak sebelum tanding. <b>Top:</b> kuat.</p>';
+const sexB=()=>`<div class="two">${[['L','Lelaki'],['P','Perempuan']].map(x=>`<button data-sx="${x[0]}" aria-pressed="${S.s==x[0]}">${x[1]}</button>`).join('')}</div>`;
+let tk='bp';
+function tahap(){test=null;const f=()=>{$('page').innerHTML=`<button class="back" id="bk">‹ Semua test</button><h1>Table tahap</h1>${MEAN}<div class="tabs">${Object.keys(T).map(k=>`<button data-tk="${k}" aria-pressed="${k==tk}">${T[k].n}</button>`).join('')}</div>${sexB()}${tk=='bp'?`<div class="two">${[10,15].map(d=>`<button data-d="${d}" aria-pressed="${S.d==d}">${d} m</button>`).join('')}</div>`:''}<p class="s">Unit: ${T[tk].u}.</p>${table(tk)}`;$('bk').onclick=home};f();
+$('page').onclick=e=>{const b=e.target.closest('button');if(!b||location.hash!='#tahap')return;const d=b.dataset;if(d.tk)tk=d.tk;else if(d.sx)S.s=d.sx;else if(d.d)S.d=+d.d;else return;keep();f()}}
+const home=()=>{location.hash='';route()};
+/* sesi penuh */
+const ORD=['nt','tt','rt','kd','bp'],DUR={nt:4.2,tt:1.1,rt:1.1,kd:1.6,bp:8.1};let sess=null;
+const plan=()=>{const q=[];ORD.filter(k=>S.q.includes(k)).forEach(k=>{if(S.pr&&!S.m&&['tt','rt','kd'].includes(k))q.push({k,w:'A',r:S.r*60},{k,w:'B',r:60});else q.push({k,w:'',r:S.r*60})});return q};
+function setup(){test=null;$('page').innerHTML=`<button class="back" id="bk">‹ Semua test</button><h1>Buat semua test</h1><div id="done"></div><p>Tekan Start sekali. Lepas satu test, rehat jalan sendiri, lepas tu suara panggil untuk test seterusnya.</p>
+<section class="b"><h2>Siapa nak test?</h2><div class="two" id="mm"></div><p class="s" id="mn"></p></section><section class="b"><h2>Test</h2>${ORD.map(k=>`<label class="chk"><input type="checkbox" data-q="${k}" ${S.q.includes(k)?'checked':''}><span>${T[k].n}</span><span class="s">${T[k].t}</span></label>`).join('')}<p class="s">Step test dulu sebab heart rate kena kira masa badan belum penat. Beep test last sebab dia paling memenatkan.</p></section>
+<section class="b"><h2>Rehat antara test (minit)</h2><div class="pil" id="rr"></div><p class="s" id="rn"></p></section>
+<section class="b"><label class="chk"><input type="checkbox" id="pr" ${S.pr?'checked':''}><span>Berpasangan: A buat, B kira, lepas tu tukar</span></label><div class="two" id="dd"></div></section>
+<section class="b"><p>Anggaran masa</p><div class="sum" id="est"></div><p class="s" id="esn"></p></section>
+<div class="stick"><button class="go" id="go">Start semua</button></div><p class="s" id="msg" role="status">Biar skrin phone terbuka sampai habis. Sambung charger kalau battery rendah.</p><button id="snd">Test sound</button>`;
+const d=()=>{keep();$('mm').innerHTML=['Ramai','Seorang'].map((n,i)=>`<button data-m="${i}" aria-pressed="${S.m==i}">${n}</button>`).join('');$('mn').textContent=S.m?'Isi score masa rehat. Habis semua, keluar satu result penuh untuk budak tu.':'Catat score semua budak dalam file. Masa rehat, taip score seorang-seorang untuk tengok label.';$('pr').closest('label').hidden=!!S.m;$('rr').innerHTML=[2,5,10,15,20].map(m=>`<button data-r="${m}" aria-pressed="${S.r==m}">${m}</button>`).join('');$('rn').textContent=S.r<5?'2 minit pendek. Score test belakang akan jatuh sebab belum recover.':S.r==5?'5 minit cukup untuk latihan biasa. Untuk score yang lebih tepat, pilih 10.':'Bagus untuk score yang lebih tepat.';$('dd').innerHTML=S.q.includes('bp')?[10,15].map(n=>`<button data-d="${n}" aria-pressed="${S.d==n}">Beep ${n} m</button>`).join(''):'';
+const q=plan(),m=Math.round(q.reduce((a,x,i)=>a+DUR[x.k]+(i?x.r/60:0),0));$('est').textContent=q.length?`Lebih kurang ${m>=60?Math.floor(m/60)+' jam '+(m%60)+' minit':m+' minit'}`:'Pilih satu test dulu';$('esn').textContent=q.length?`${q.length} sesi test dengan ${q.length-1} rehat.`+(S.q.includes('bp')?' Beep test dikira 8 minit, sebenarnya ikut berapa lama budak tahan.':''):'';$('go').disabled=!q.length};d();
+$('page').onclick=e=>{if(location.hash!='#semua')return;const b=e.target.closest('button');if(!b)return;if(b.dataset.m){S.m=+b.dataset.m;d()}if(b.dataset.r){S.r=+b.dataset.r;d()}if(b.dataset.d){S.d=+b.dataset.d;d()}};
+$('page').onchange=e=>{if(location.hash!='#semua')return;if(e.target.dataset.q){S.q=[...document.querySelectorAll('[data-q]')].filter(x=>x.checked).map(x=>x.dataset.q);d()}if(e.target.id=='pr'){S.pr=e.target.checked?1:0;d()}};
+$('bk').onclick=home;$('snd').onclick=snd;$('go').onclick=()=>{sess={q:plan(),i:0,t:Date.now(),o:[],n:0,v:{}};test=sess.q[0].k;start()}}
+function next(){sess.n++;bpEnd();sess.i++;if(sess.i<sess.q.length)rest();else ended()}
+const bpEnd=()=>{if(test=='bp'&&cur){sess.o=outs.slice();sess.v.bp=outs[0]||cur.l+'.'+cur.r}};
+function ended(){const z=sess;sess=null;on=false;quiet?.pause();lock?.release?.();lock=null;$('run').hidden=true;document.documentElement.style.overflow='';setup();const D=$('done');D.className='tip';D.style.background='#ffd21f';
+const f=()=>{D.innerHTML=`<h2>${z.i>=z.q.length?'Semua test siap':'Sesi dah stop'}</h2><p>${z.n} sesi test, ${Math.max(1,Math.round((Date.now0-z.t)/60000))} minit.</p>${z.o.length&&!S.m?`<p><b>Beep test:</b> ${z.o.map((o,i)=>'out ke-'+(i+1)+': '+o).join(', ')}</p>`:''}${selA('e')}<p class="s" style="color:var(--ink)">${S.m?'Salin result ni sebelum tutup, sebab tak disimpan.':'Taip score untuk check label setiap budak.'}</p>${[...new Set(z.q.map(x=>x.k))].map(k=>`<div class="res"><b>${T[k].n}${k=='kd'?' (% drop)':''}</b><input data-e="${k}" type="text" inputmode="decimal" autocomplete="off" aria-label="Score ${T[k].n}"><b data-l="${k}"></b></div>`).join('')}<p class="s" style="color:var(--ink)"><b id="all5"></b></p>`;
+const g=()=>{const L=[];D.querySelectorAll('[data-e]').forEach(x=>{const k=x.dataset.e,v=num(k,x.value),q=verd(k,v);L.push(q?q.l:null);D.querySelector(`[data-l=${k}]`).textContent=q?LB[q.l]:v==null&&x.value.trim()?(k=='bp'?'Tulis macam 5.7':'Tulis nombor'):v!=null?'Tiada sasaran':''});$('all5').textContent=L.length&&L.every(l=>l!=null)?(L.every(l=>l>0)?'Semua lepas.':L.filter(l=>l==0).length+' test belum lepas. Fokus kat situ dulu.'):''};
+if(S.m)D.querySelectorAll('[data-e]').forEach(x=>{x.value=z.v[x.dataset.e]??''});wireA('e',g);D.oninput=g;g()};Date.now0=Date.now();f();$('go').textContent='Start semula';scrollTo(0,0)}
+/* rehat antara test */
+async function rest(){const n=sess.q[sess.i],prev=test,nm=T[n.k].n+(n.w?' '+n.w:'');try{await audio()}catch(e){}
+const G0=gain;let end=ac.currentTime+n.r,said=0;on=true;unp();test=n.k;cur=null;
+$('run').hidden=false;$('run').className='rest';$('top2').textContent=`Sesi ${sess.i+1} daripada ${sess.q.length}`;$('ph').textContent='Rehat';$('sub').textContent='Lepas ni: '+nm;$('lane').hidden=$('bar').hidden=$('out').hidden=$('outs').hidden=true;$('live').textContent='';$('tg').innerHTML='';$('plus').hidden=$('skip').hidden=false;$('skip').textContent='Skip rehat';$('stop').textContent='Stop semua';$('rb').className='rb y';arm=0;
+const card=()=>{$('card').innerHTML=`<h2>Tulis score ${T[prev].n.toLowerCase()}</h2><p class="s">${T[prev].wr}</p>${selA('c')}${prev=='kd'?calc('z'):cin('cc',prev)}<div id="ct" style="margin-top:12px">${table(prev)}</div><p class="s" style="margin-top:12px"><b>Sediakan untuk ${T[n.k].n.toLowerCase()}:</b> ${T[n.k].nd}</p>`;wireA('c',()=>{$('ct').innerHTML=table(prev);chk()});$('card').oninput=chk};const chk=()=>{if(prev=='kd'){S.kd=null;kc('z');if(S.kd!=null)sess.v.kd=S.kd}else{vbox($('cco'),prev,$('cc').value);sess.v[prev]=$('cc').value}};$('card').hidden=false;card();$('mid').scrollTop=0;
+$('plus').onclick=()=>{end+=60;said=0};$('skip').onclick=()=>{end=ac.currentTime};
+speak(n.w=='B'?'Tukar orang. Rehat satu minit':`Rehat ${Math.round(n.r/60)} minit. Tulis score`);
+const f=()=>{if(!on||G0!==gain)return;const l=end-ac.currentTime;if(l<=0){$('card').hidden=true;start();return}
+const c=mm(Math.ceil(l));if($('num').textContent!=c)$('num').textContent=c;
+if(l<=60&&l>50&&said<1&&n.r>60){said=1;tone(ac.currentTime+.02,880,.2);speak('Satu minit lagi. Lepas ni '+nm)}if(l<=12&&said<2){said=2;tone(ac.currentTime+.02,880,.2);speak('Semua ready. '+nm)}raf=requestAnimationFrame(f)};cancelAnimationFrame(raf);f()}
+function spec(){if(test=='bp')$('spx').textContent=`Level 1: ${S.d} m dalam ${sec(1,S.d).toFixed(2)} saat, bersamaan 8.5 km/h. Setiap level naik 0.5 km/h.`}
+function show(k){test=k;const x=T[k];res=[];
+$('page').innerHTML=`<button class="back" id="bk">‹ Semua test</button>${svg(k,'fig')}<h1>${x.n}</h1><p>${x.w}</p>
+<div id="done"></div>
+${k=='bp'?`<div class="two" role="group" aria-label="Jarak"><button id="d10">10 m</button><button id="d15">15 m</button></div><p class="s" id="spx"></p>`:''}
+<div class="tip"><b>Sediakan:</b> ${x.nd}</div>
+<ol>${x.how.map(h=>`<li>${h}</li>`).join('')}</ol>
+<div class="stick"><button class="go" id="go">Start</button></div><p class="s" id="msg" role="status">Tekan Start, ada kiraan standby, 1, 2, 3, ready, go.</p>
+<div class="two"><button id="snd">Test sound</button>${k=='bp'?'<button id="vo"></button>':''}</div>
+${k=='kd'?`<section class="b" id="calc"><h2>Kira % drop</h2>${calc('k')}</section>`:''}
+<section class="b"><h2>Check score</h2><p class="s">Pilih umur dan jantina, taip score, label terus keluar.</p><div class="two"><select id="ag" aria-label="Umur">${Array.from({length:13},(_,i)=>i+6).map(a=>`<option value="${a}">${a==18?'18 ke atas':a+' tahun'}</option>`).join('')}</select><select id="sx" aria-label="Jantina"><option value="L">Lelaki</option><option value="P">Perempuan</option></select></div>${k=='kd'?'':cin('ck',k)}<div class="kpi" id="kp"></div><p class="s" id="kn"></p><details style="margin-top:10px"><summary>Table semua umur</summary><div id="tb"></div></details>${MEAN}</section>
+${k=='bp'?`<section class="b"><details><summary>Beza 10 m dengan 15 m</summary><div><table><tr><th></th><th>10 m</th><th>15 m</th></tr><tr><th>Pusing (level 1)</th><td>14 kali seminit</td><td>9 kali seminit</td></tr><tr><th>Rasa</th><td>Lagi penat kat peha dan betis</td><td>Lagi dekat dengan test stamina sebenar</td></tr><tr><th>Ruang</th><td>Lebih kurang 13 m. Ruang kecil boleh, tapi lapik dinding.</td><td>Lebih kurang 18 m. Buat kat dewan.</td></tr><tr><th>Guna untuk</th><td>Tengok budak improve</td><td>Banding dengan sasaran</td></tr></table><p class="s">Jangan campur score 10 m dengan 15 m.</p></div></details></section>`:''}`;
+$('bk').onclick=home;$('go').onclick=start;
+$('snd').onclick=snd;
+$('ag').value=S.a;$('sx').value=S.s;$('ag').onchange=e=>{S.a=+e.target.value;keep();kpi();kc()};$('sx').onchange=e=>{S.s=e.target.value;keep();kpi();kc()};
+if(k=='bp'){const d=()=>{[10,15].forEach(n=>$('d'+n).setAttribute('aria-pressed',S.d==n));spec();kpi()};[10,15].forEach(n=>$('d'+n).onclick=()=>{S.d=n;keep();d()});d();const v=()=>{$('vo').textContent='Suara level: '+(S.v?'on':'off')};$('vo').onclick=()=>{S.v=S.v?0:1;keep();v()};v()}
+if(k=='kd')$('calc').oninput=()=>kc();if($('ck'))$('ck').oninput=()=>vbox($('cko'),test,$('ck').value);kpi()}
+const calc=p=>`<div class="five">${[1,2,3,4,5].map(i=>`<input id="${p}${i}" type="number" inputmode="numeric" min="0" max="60" aria-label="Kick set ${i}" placeholder="${i}">`).join('')}</div><p id="${p}r" style="font-weight:600" role="status">Isi kick set 1 sampai 5 untuk kira % drop.</p>`;
+function kc(p='k'){if(!$(p+'1'))return;const a=[1,2,3,4,5].map(i=>$(p+i).value);if(a.some(x=>x==='')){$(p+'r').textContent='';return}const n=a.map(Number),m=Math.max(...n);if(!m)return;const v=Math.round((1-n.reduce((x,y)=>x+y,0)/(m*5))*1000)/10,q=norm('kd',S.a,S.s);S.kd=v;$(p+'r').textContent=`Drop ${v}%, jumlah ${n.reduce((x,y)=>x+y,0)} kick. `+LB[verd('kd',v).l]+'.'+(n[0]<m?' Set 1 bukan yang paling tinggi, mungkin dia simpan tenaga.':'')}
+function route(){if(on)finish(0);const h=location.hash.slice(1),ex={semua:setup,tahap}[h],k={beep:'bp',step:'nt',pushup:'tt',situp:'rt',kick:'kd'}[h];$('home').hidden=!!(k||ex);$('page').hidden=!(k||ex);if(k)show(k);else if(ex)ex();else test=null;scrollTo(0,0)}
+const HS={bp:'beep',nt:'step',tt:'pushup',rt:'situp',kd:'kick'};
+$('list').onclick=e=>{const b=e.target.closest('[data-k]');if(b){location.hash=HS[b.dataset.k];route()}};
+$('all').onclick=()=>{location.hash='semua'};$('tah').onclick=()=>{location.hash='tahap'};
+addEventListener('hashchange',()=>{const k=HS[test]||'';if(location.hash.slice(1)!=k||!k)route()});
+
+/* bunyi */
+const snd=async()=>{try{await audio();for(let i=0;i<3;i++)tone(ac.currentTime+.05+i*.4,1000,.25);$('msg').textContent='Patut dengar tiga bip. Kalau senyap: kuatkan volume, check Bluetooth, tutup voice call.'}catch(e){bad()}};
+let ac,gain,timer,lock,on=false,raf,cur=null,outs=[],arm=0;
+const bad=()=>{$('msg').textContent='Sound kena block. Tutup voice call, lepas tu tekan sekali lagi.'};
+let quiet;function unmute(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+if(!quiet){const n=4000,b=new Uint8Array(44+n),d=new DataView(b.buffer),w=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));w(0,'RIFF');d.setUint32(4,36+n,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,'data');d.setUint32(40,n,true);b.fill(128,44);quiet=new Audio('data:audio/wav;base64,'+btoa(String.fromCharCode(...b)));quiet.loop=true}
+quiet.play().catch(()=>{})}
+
+async function audio(){unmute();ac=ac||new (window.AudioContext||window.webkitAudioContext)();await Promise.race([ac.resume(),new Promise(r=>setTimeout(r,1500))]);if(ac.state!='running')throw 0;gain?.disconnect();gain=ac.createGain();gain.connect(ac.destination)}
+function tone(at,f,len){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(.7,at+.008);g.gain.setValueAtTime(.7,at+len-.02);g.gain.linearRampToValueAtTime(.0001,at+len);o.connect(g).connect(gain);o.start(at);o.stop(at+len+.02)}
+const SS=window.speechSynthesis;let vc=null;
+function voice(){const a=SS?.getVoices()||[];vc=a.find(v=>/^ms/i.test(v.lang))||a.find(v=>/^id/i.test(v.lang))||a.find(v=>/^en/i.test(v.lang))||null}
+if(SS){voice();SS.addEventListener?.('voiceschanged',voice)}
+function speak(t){if(!SS)return;try{SS.cancel();const u=new SpeechSynthesisUtterance(t);if(vc){u.voice=vc;u.lang=vc.lang}u.rate=1.15;SS.speak(u)}catch(e){}}
+
+/* jalan test: E = [masa, frekuensi, panjang, sebutan, lewat, kelip] */
+const CD=[[-6,'Standby'],[-4,'1'],[-3,'2'],[-2,'3'],[-1,'Ready']];
+async function start(){try{await audio()}catch(e){bad();return}
+const E=CD.map(([a,w])=>[a,520,a>-5?.1:0,w,0]),P=[];let end=0;
+if(test=='bp'){for(let l=1;l<=18;l++)for(let r=1,n=laps(l,S.d),s=sec(l,S.d);r<=n;r++){P.push({t:end,d:s,l,r,n});
+if(r==1)for(let i=0;i<3;i++)E.push([end+i*.13,1320,.1,i?'':l==1?'Go':S.v?'Level '+l:'',l==1?0:.4,1]);else E.push([end,880,.16,S.v?l+' point '+(r-1):'',.17,1]);end+=s}}
+else{T[test].ph.forEach(([n,d,m,rest],i)=>{P.push({t:end,d,n,m,rest});E.push([end,1320,.35,i?n:'Go',0,1]);if(m)for(let j=1,g=60/m;j*g<d-.05;j++)E.push([end+j*g,(test=='nt'?j%4:j%2)?700:980,.06]);if(!m&&!rest&&d>10)E.push([end+d-10,880,.16,'10 saat lagi',.2]);end+=d});E.push([end,1320,.7,'Stop',0,1])}
+E.sort((a,b)=>a[0]-b[0]);
+const z=ac.currentTime+6.3,G0=gain;let q=0;on=true;cur=null;outs=[];arm=0;
+$('run').hidden=false;$('run').className='ready';document.documentElement.style.overflow='hidden';
+$('top2').textContent=T[test].n+(test=='bp'?' '+S.d+' m':'');$('lane').hidden=$('out').hidden=test!='bp';$('rb').className='rb'+(test=='bp'?' x':'');$('bar').hidden=test=='bp';$('outs').hidden=true;$('stop').textContent='Stop';$('dot').style.left=0;$('card').hidden=$('plus').hidden=true;$('skip').hidden=!sess;$('live').textContent='';
+if(sess){const n=sess.q[sess.i];$('top2').textContent+=(n.w?', '+n.w:'')+`. Sesi ${sess.i+1} daripada ${sess.q.length}`;$('stop').textContent='Stop semua';$('skip').textContent=test=='bp'?'Habis':'Skip';$('skip').onclick=()=>finish(1);$('rb').className=test=='bp'?'rb y':'rb z'}
+const guide=()=>{$('tg').innerHTML=`<div class="two"><select id="ra" aria-label="Umur">${ages()}</select><select id="rs" aria-label="Jantina"><option value="L">Lelaki</option><option value="P">Perempuan</option></select></div>${strip(test)}`;$('ra').value=S.a;$('rs').value=S.s;$('ra').onchange=e=>{S.a=+e.target.value;keep();guide()};$('rs').onchange=e=>{S.s=e.target.value;keep();guide()}};guide();cancelAnimationFrame(raf);
+unp();const LQ=[],later=(at,f)=>LQ.push([at,f]);
+const pump=()=>{while(q<E.length&&z+E[q][0]<ac.currentTime+1.6){const e=E[q++],at=Math.max(ac.currentTime,z+e[0]);if(e[2])tone(at,e[1],e[2]);if(e[3])later(at+e[4],()=>speak(e[3]));if(e[5])later(at,()=>{$('run').classList.add('bip');setTimeout(()=>$('run').classList.remove('bip'),160)})}};pump();clearInterval(timer);timer=setInterval(pump,200);
+let i=0,last='';const set=(id,t)=>{if($(id).textContent!==String(t))$(id).textContent=t};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const f=()=>{if(!on||G0!==gain)return;const x=ac.currentTime-z;for(let n=0;n<LQ.length;)if(LQ[n][0]<=ac.currentTime)LQ.splice(n,1)[0][1]();else n++;
+if(x<0){const c=CD.filter(c=>c[0]<=x).pop()||CD[0];set('ph',c[1].length>1?'':'Sedia');set('num',c[1].length>1?'':c[1]);if(c[1].length>1)set('ph',c[1]);set('sub',test=='bp'?'Semua kat garisan':T[test].nd)}
+else if(x>=end+.9){finish(1);return}
+else{while(i+1<P.length&&P[i+1].t<=x)i++;const o=P[i],y=x-o.t;$('run').classList.remove('ready');$('run').classList.toggle('rest',!!o.rest);
+if(test=='bp'){cur={l:o.l,r:o.r-1};if(last!==i){last=i;const v=o.l-1+(o.r-1)/o.n+1e-6,w=x=>{const a=Object.keys(BP[x]).map(Number).filter(a=>BP[x][a][0]<=v),g=[];a.forEach(n=>{const e=g[g.length-1];if(e&&e[1]==n-1)e[1]=n;else g.push([n,n])});return g.map(e=>e[0]==e[1]?e[0]:e[0]+'–'+e[1]).join(', ')||'belum ada'};set('live',`Umur yang dah lepas: L ${w('L')} | P ${w('P')}`)}set('ph','Level '+o.l);set('num',o.l+'.'+(o.r-1));set('sub',`Lap ${o.r-1} / ${o.n}   ·   ${spd(o.l).toFixed(1)} km/h`);const g=calm?0:Math.min(1,y/o.d);$('dot').style.left=(i%2?1-g:g)*100+'%'}
+else{set('ph',o.n);set('num',mm(Math.max(0,Math.ceil(o.d-y))));const b=o.m?Math.floor(y*o.m/60):0;set('sub',test=='nt'&&o.m?['Kanan naik','Kiri naik','Kanan turun','Kiri turun'][b%4]:test=='rt'?(b%2?'Turun':'Naik')+', kali ke-'+(Math.floor(b/2)+1):P[i+1]?'Lepas ni: '+P[i+1].n:test=='nt'?'Dua jari kat leher, kira setiap degupan':'Partner tolong kira');$('bar').firstChild.style.width=Math.min(100,x/end*100)+'%'}}
+raf=requestAnimationFrame(f)};f();
+try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
+$('out').onclick=()=>{if(!cur)return;outs.push(cur.l+'.'+cur.r);outT()};
+const outT=()=>{$('outs').hidden=!outs.length;$('outs').textContent='Out: '+outs.map((o,i)=>(i+1)+') '+o).join(', ')+'. Tap sini untuk undo'};
+$('outs').onclick=()=>{outs.pop();outT()};
+/* pause: bekukan jam audio, jadi bip dan timer berhenti serentak */
+let paused=false,cnt=false;
+function unp(){paused=cnt=false;$('pz').hidden=true;$('pause').textContent='Pause';$('run').classList.remove('paused')}
+const pz=(h,t)=>{$('pz').innerHTML=`<b>${h}</b>${t}`;$('pz').hidden=false};
+$('pause').onclick=async()=>{if(!on||cnt)return;const G0=gain,rs=!$('card').hidden;
+if(!paused){paused=true;SS?.cancel();try{await ac.suspend()}catch(e){}if(!on||G0!==gain)return;$('pause').textContent='Sambung';$('run').classList.add('paused');pz('Pause',rs?'Ambil masa untuk catat. Tekan Sambung bila dah siap.':'Catat dulu. Tapi budak dapat rehat lebih, jadi score test ni jadi tak tepat.');return}
+if(rs){await ac.resume();unp();return}
+cnt=true;for(const n of [3,2,1]){if(!on||G0!==gain||!cnt)return;pz('Sambung dalam '+n,'Semua ready balik.');speak(String(n));await new Promise(d=>setTimeout(d,1000))}
+if(!on||G0!==gain||!cnt)return;await ac.resume();unp()};
+$('stop').onclick=()=>{if(Date.now()-arm<3000){if(sess){bpEnd();clearInterval(timer);cancelAnimationFrame(raf);SS?.cancel();gain?.disconnect();ended()}else finish(1)}else{arm=Date.now();$('stop').textContent='Tekan lagi';setTimeout(()=>{if(on)$('stop').textContent=sess?'Stop semua':'Stop'},3000)}};
+function finish(ok){if(sess&&ok){clearInterval(timer);cancelAnimationFrame(raf);next();return}sess=null;on=false;clearInterval(timer);cancelAnimationFrame(raf);const full=ok&&Date.now()-arm>=3000;if(!full)SS?.cancel();gain?.disconnect();quiet?.pause();lock?.release?.();lock=null;$('run').hidden=true;document.documentElement.style.overflow='';
+if(!ok||!$('done'))return;const d=$('done');d.className='tip';d.style.background='#ffd21f';d.textContent='';const h=document.createElement('h2'),p=document.createElement('p');
+if(test=='bp'){h.textContent=outs.length?'Salin score ni':cur?'Stop kat '+cur.l+'.'+cur.r:'Test dah stop';p.textContent=outs.length?outs.map((o,i)=>'Out ke-'+(i+1)+': '+o).join('  |  '):T.bp.wr}
+else{h.textContent=full?'Siap':'Test dah stop';p.textContent=full?T[test].wr:'Tekan Start untuk ulang.'}
+d.append(h,p);$('go').textContent='Start lagi';$('msg').textContent='';scrollTo(0,0);if(full&&test=='kd')$('calc').scrollIntoView({block:'center'})}
+route();
+}
+</script>
+
+</body>
+</html>
